@@ -20,15 +20,10 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Claude Code's settings for this computer only (personal, not part of the project)
-.claude/settings.local.json
+# Local editor settings for this computer only (personal, not part of the project)
+settings.local.json
 
-# Personal planning and learning notes (never published)
-CLAUDE.md
-PROJECT_LITERATURE_REVIEW.md
-PROJECT_BLUEPRINT.md
-Fraud_Detection_Claude_Code_Rules_Book.md
-Fraud_Detection_Claude_Code_Execution_Guide.md
-DECISIONS.md
-DEBUG_LOG.md
-CONCEPTS.md
+# Personal planning and learning notes in the project root (never published).
+# Every Markdown file in the root is ignored, except the README.
+/*.md
+!/README.md
