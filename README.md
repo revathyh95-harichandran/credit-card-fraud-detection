@@ -1,9 +1,29 @@
 # Credit Card Fraud Detection
 
-A fraud detection model built on the public credit card transactions dataset
-released by the Machine Learning Group of the Université Libre de Bruxelles
-(ULB) together with Worldline: two days of real, anonymized card
-transactions, in which fraud is extremely rare.
+![Python](https://img.shields.io/badge/Python-pandas%20%7C%20XGBoost-3776AB) ![Validation](https://img.shields.io/badge/validation-walk--forward-2E7D32) ![Explainability](https://img.shields.io/badge/explainability-SHAP-8E24AA)
+
+**Fraud is 1 in 600 card payments, and a fraud team can only check a few alerts a day. My
+model's top 50 alerts held 49 real frauds and one false alarm, on data it had never seen.**
+
+| Test set: 55,372 transactions, scored once | What drives the score |
+|---|---|
+| ![Confusion matrices](outputs/figures/11_confusion_matrix_test.png) | ![SHAP summary](outputs/figures/12_shap_summary.png) |
+
+| Before | After |
+|---|---|
+| Random split would leak the future into training | Split by time; every choice made with walk-forward validation |
+| "Best model" picked on one number | Bootstrap confidence intervals before declaring a winner |
+| One fixed threshold | Two cut-offs: precision-first (66 % caught, 1 false alarm) and cost-based (80 % caught) |
+
+**Stack:** Python · pandas · XGBoost · scikit-learn · SHAP · matplotlib
+
+**One page:** [model card](docs/model_card.md)
+
+Built by **Revathy Harichandran** · [LinkedIn](https://www.linkedin.com/in/revathy-harichandran) · [GitHub](https://github.com/revathyh95-harichandran)
+
+A fraud detection model built on the public credit card transactions dataset released by the
+Machine Learning Group of the Université Libre de Bruxelles (ULB) together with Worldline: two
+days of real, anonymized card transactions.
 
 ## Results at a glance
 
